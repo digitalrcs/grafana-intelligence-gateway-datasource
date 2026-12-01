@@ -2,7 +2,7 @@
   "name": "digitalrcs-intelligencegateway-datasource",
   "version": "1.1.2",
   "scripts": {
-    "build": "webpack -c ./.config/webpack/webpack.config.ts --env production",
+    "build": "node scripts/build-with-docs.cjs",
     "package:plugin": "python scripts/package-plugin.py",
     "dev": "webpack -w -c ./.config/webpack/webpack.config.ts --env development",
     "test": "jest --watch --onlyChanged",
@@ -12,7 +12,11 @@
     "lint:fix": "npm run lint -- --fix && prettier --write --list-different .",
     "e2e": "playwright test",
     "server": "docker compose up --build",
-    "sign": "sign-plugin"
+    "sign": "sign-plugin",
+    "docs:serve": "plugin-docs-cli serve --port 3101 --reload",
+    "docs:validate": "plugin-docs-cli validate",
+    "docs:build": "plugin-docs-cli build",
+    "docs:validate:dist": "plugin-docs-cli validate --dist"
   },
   "author": "DigitalRCS",
   "homepage": "https://www.digitalrcs.com",
@@ -67,7 +71,8 @@
     "webpack-cli": "^6.0.0",
     "webpack-livereload-plugin": "^3.0.2",
     "webpack-subresource-integrity": "^5.1.0",
-    "webpack-virtual-modules": "^0.6.2"
+    "webpack-virtual-modules": "^0.6.2",
+    "@grafana/plugin-docs-cli": "^1.1.0"
   },
   "engines": {
     "node": ">=22"

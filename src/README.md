@@ -34,7 +34,7 @@ _Example of the two plugins working together: the panel presents a local LM Stud
 - **A shared provider connection.** Reuse a configured instance across Intelligence Gateway panels, or create separate instances for different providers and teams.
 - **Server-side credentials.** Store the provider API key or bearer token in Grafana's secure fields. Saved credentials show configured/reset state rather than their stored values.
 - **Model selection.** Set a default model and an optional allow-list of models that panels may request. An empty list permits only the default model; model discovery shows only permitted IDs.
-- **Image analysis.** Optionally allow previewed PNG/JPEG panel or dashboard captures, restricted to explicitly approved image-capable models. Image sending is disabled by default and follows strict count, size, and dimension limits.
+- **Image analysis.** Optionally allow previewed PNG/JPEG image attachments, restricted to explicitly approved image-capable models. Image sending is disabled by default and follows strict count, size, and dimension limits.
 - **Request limits.** Set a server-side timeout and, for Chat Completions providers, an output-token ceiling. A panel cannot raise that ceiling. Copilot Studio response and generation policies are controlled by the agent.
 - **Transport policy.** Use HTTPS by default. An explicit **Allow insecure HTTP** override supports controlled HTTP-only environments, with the transport risks described below.
 
@@ -61,7 +61,7 @@ For a two-phase trial, first use the supplied mock for a credential-free deliver
 3. Enter the required credential in its secure field. Set an allow-list that includes the default, a timeout, and supported generation limits. For images, separately enable **Enable image analysis** and fill **Allowed vision models** with verified image-capable models or the approved agent alias.
 4. Select **Save & test**. This checks the model endpoint, or exchanges a Direct Line channel token for Copilot Studio. It does not send an assessment prompt, test image understanding, or prove end-user authentication.
 5. Add or edit a **Grafana Intelligence Gateway** panel. For data-only or combined analysis, configure **Queries**—for example, select **Dashboard** and an existing source panel. Confirm the time range contains data.
-6. Under **AI provider → Secure AI data source**, select the instance you just configured. Choose **Load models securely**, select an allowed model, and set the analysis instructions. Select **Analyze** for data only, or **Images** to capture/upload, preview, and then explicitly **Analyze images**.
+6. Under **AI provider → Secure AI data source**, select the instance you just configured. Choose **Load models securely**, select an allowed model, and set the analysis instructions. Select **Analyze** for data only, or **Images** to upload, preview, and then explicitly **Analyze images**.
 
 Do not select this AI data source as the panel's metric source when your intention is to analyze another panel's data. The metric/query connection and the AI provider connection are separate. The [panel integration guide](https://github.com/digitalrcs/grafana-intelligence-gateway-datasource/wiki/Panel-Integration) explains both selectors.
 
@@ -69,7 +69,7 @@ The provider URL is reached from the **Grafana server/container**, not your brow
 
 ## Security and compatibility
 
-Provider requests run on the Grafana server. Selected query data, prompts, operational context, and explicitly attached images are sent to the configured provider. Choose a local or hosted endpoint according to your organization's data-handling requirements, and restrict who can edit and query the data-source instance. Preview captures before sending: images can contain visible labels, annotations, or other sensitive information.
+Provider requests run on the Grafana server. Selected query data, prompts, operational context, and explicitly attached images are sent to the configured provider. Choose a local or hosted endpoint according to your organization's data-handling requirements, and restrict who can edit and query the data-source instance. Preview images before sending: images can contain visible labels, annotations, or other sensitive information.
 
 Prefer HTTPS. **Allow insecure HTTP** disables the HTTPS requirement for that instance regardless of hostname or IP classification. Use it only with appropriate trusted-network and firewall controls: prompts, responses, and credentials can otherwise be intercepted in transit. It is not a way to bypass certificate validation for an HTTPS endpoint.
 
@@ -92,3 +92,8 @@ When reporting a problem, include Grafana and plugin versions, provider type, an
 Apache-2.0. Developed by [DigitalRCS](https://digitalrcs.com).
 
 <a href="https://digitalrcs.com"><img src="https://raw.githubusercontent.com/digitalrcs/grafana-intelligence-gateway-datasource/main/docs/images/digitalrcs-logo.webp" alt="DigitalRCS — Solutions that connect. Inside and out." width="240" /></a>
+
+
+## Versioned user guide
+
+Read the [multi-page documentation](https://github.com/digitalrcs/grafana-intelligence-gateway-datasource/tree/docs/multi-page-documentation/catalog-docs) for configuration, supported workflows, and troubleshooting.

@@ -190,3 +190,7 @@ to configure a separate instance for an actual assessment.
 ## License
 
 Apache-2.0. Copyright 2026 DigitalRCS.
+
+## Versioned documentation
+
+Read the [plugin documentation](catalog-docs/index.md). To preview or maintain it, follow the [documentation maintenance guide](catalog-docs/README.md).
