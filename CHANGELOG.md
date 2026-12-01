@@ -2,6 +2,7 @@
 
 ## 1.1.3 - 2026-12-01
 
+- Patch websocket-driver and websocket-extensions development dependencies for newly indexed security advisories.
 - Add versioned multi-page documentation and source/distribution validation.
 - Patch the build dependency `cross-spawn` to 7.1.2 for GHSA-ghv9-86vm-4v8m.
 - Update the Go build toolchain to 1.26.11, OpenTelemetry core/SDK/trace to 1.47.0, and `klauspost/compress` to 1.20.2 for GO-2026-6859, GO-2026-6974, GO-2026-6975, and GO-2026-6865. Keep provider behavior and existing published artifacts unchanged.
