@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add versioned multi-page documentation and source/distribution validation.
+- Patch the build dependency `cross-spawn` to 7.1.2 for GHSA-ghv9-86vm-4v8m.
+- Update the Go build toolchain to 1.26.11, OpenTelemetry core/SDK/trace to 1.47.0, and `klauspost/compress` to 1.20.2 for GO-2026-6859, GO-2026-6974, GO-2026-6975, and GO-2026-6865. Keep provider behavior and existing published artifacts unchanged.
+
 ## 1.1.2 - 2026-10-30
 
 - Upgrade `golang.org/x/net` to 0.62.0, with its required transitive module updates, to address GO-2026-6860 and GO-2026-6866 reported in Grafana review ticket 240360.
