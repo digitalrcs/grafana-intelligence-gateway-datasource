@@ -14,3 +14,4 @@
 **Related**
 
 - [Companion panel](https://github.com/digitalrcs/grafana-intelligence-gateway)
+- [Versioned user guide](https://github.com/digitalrcs/grafana-intelligence-gateway-datasource/tree/docs/multi-page-documentation/catalog-docs)
