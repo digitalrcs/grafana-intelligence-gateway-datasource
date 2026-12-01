@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.3 - 2026-12-01
 
 - Add versioned multi-page documentation and source/distribution validation.
 - Patch the build dependency `cross-spawn` to 7.1.2 for GHSA-ghv9-86vm-4v8m.
