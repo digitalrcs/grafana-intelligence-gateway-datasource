@@ -2,7 +2,7 @@
   "name": "digitalrcs-intelligencegateway-datasource",
   "version": "1.1.2",
   "scripts": {
-    "build": "webpack -c ./.config/webpack/webpack.config.ts --env production && npm run docs:build && npm run docs:validate:dist",
+    "build": "node scripts/build-with-docs.cjs",
     "package:plugin": "python scripts/package-plugin.py",
     "dev": "webpack -w -c ./.config/webpack/webpack.config.ts --env development",
     "test": "jest --watch --onlyChanged",
